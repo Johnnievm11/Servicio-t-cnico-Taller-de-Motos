@@ -90,6 +90,23 @@ function pintarCitas() {
 
   citasVacio.hidden = citas.length > 0;
 }
+
+function mostrarError(idCampo, mensaje) {
+  const campo = document.getElementById(idCampo).closest(".campo");
+  campo.classList.add("campo--error");
+  document.getElementById("error-" + idCampo).textContent = mensaje;
+}
+
+function limpiarErrores() {
+  document.querySelectorAll(".campo--error").forEach(function (campo) {
+    campo.classList.remove("campo--error");
+  });
+  document.querySelectorAll(".campo__error").forEach(function (parrafo) {
+    parrafo.textContent = "";
+  });
+  document.getElementById("mensaje-formulario").textContent = "";
+}
+
 formCita.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
