@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicio Técnico Motos Oriente Antioqueño</title>
+  <meta name="description" content="Agenda tu cita de mantenimiento preventivo por garantía o de soporte general y consulta la disponibilidad y el precio de repuestos para tu moto. Proyecto de práctica con datos ficticios.">
+  <link rel="icon" href="imagenes/logo-servicio-tecnico" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700&amp;family=Barlow:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Cuando tengamos el JavaScript, activa esta línea:-->
+  <script src="app.js" defer></script>
+
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <div class="encabezado__contenido contenedor">
+      <a class="marca" href="#inicio">
+        <img class="marca__logo" src="imagenes/logo-servicio-tecnico.jpg" width="56" height="56" alt="Logo de Servicio Técnico: una llave inglesa que rodea un puño">
+        <span class="marca__nombre">Servicio Técnico Motos<br>Oriente Antioqueño</span>
+      </a>
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="#servicios">Servicios y costos</a></li>
+          <li><a href="#agendar">Agendar cita</a></li>
+          <li><a href="#repuestos">Repuestos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- PRESENTACIÓN -->
+    <section id="inicio" class="portada" aria-labelledby="titulo-inicio">
+      <div class="contenedor">
+        <h1 id="titulo-inicio">Agenda tu cita y consulta repuestos desde el celular</h1>
+        <p class="portada__texto">Mantenimiento preventivo por garantía, soporte general y disponibilidad de repuestos, con el costo a la vista antes de ir al taller.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--principal" href="#agendar">Agendar una cita</a>
+          <a class="boton boton--secundario" href="#repuestos">Buscar repuestos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS Y COSTOS -->
+    <section id="servicios" class="seccion" aria-labelledby="titulo-servicios">
+      <div class="contenedor">
+        <h2 id="titulo-servicios">Servicios y costos</h2>
+        <p class="seccion__intro">Todos los valores están en pesos colombianos y son ficticios.</p>
+
+        <div class="servicios">
+          <article class="servicio">
+            <h3>Mantenimiento preventivo por garantía</h3>
+            <p class="servicio__precio">$85.000 <span>mano de obra; los repuestos se cotizan aparte</span></p>
+
+            <h4>Cambio de</h4>
+            <ul>
+              <li>Aceite</li>
+              <li>Filtro de aceite</li>
+            </ul>
+
+            <h4>Revisión del estado de</h4>
+            <ul>
+              <li>Filtro de aire</li>
+              <li>Bujía</li>
+              <li>Frenos: líquidos, mordaza y pastas</li>
+              <li>Kit de arrastre</li>
+              <li>Desgaste de llantas</li>
+            </ul>
+
+            <h4>Además</h4>
+            <ul>
+              <li>Lubricación de cables</li>
+              <li>Ajuste de tornillería</li>
+              <li>Escaneo de sistemas: inyección y ABS</li>
+              <li>Revisión de desajustes de dirección y bujes de tijera</li>
+            </ul>
+          </article>
+
+          <article class="servicio">
+            <h3>Soporte general (diagnóstico)</h3>
+            <p class="servicio__nota">El costo depende de qué tan profunda sea la revisión.</p>
+
+            <dl class="niveles">
+              <div class="nivel">
+                <dt>Diagnóstico focalizado</dt>
+                <dd class="nivel__precio nivel__precio--gratis">Sin costo</dd>
+                <dd>Revisión de una falla puntual que ya identificaste.</dd>
+              </div>
+              <div class="nivel">
+                <dt>Diagnóstico de nivel alto</dt>
+                <dd class="nivel__precio">$60.000</dd>
+                <dd>Para detectar una falla cuyo origen no se conoce.</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAREA 1: AGENDAR CITA -->
+    <section id="agendar" class="seccion seccion--blanca" aria-labelledby="titulo-agendar">
+      <div class="contenedor">
+        <h2 id="titulo-agendar">Agendar una cita</h2>
+        <p class="seccion__intro">Llena los datos de tu moto y elige el servicio. Los campos con asterisco (*) son obligatorios.</p>
+
+        <div class="agendar">
+          <!-- Cuando el JavaScript valide el formulario, agrega el atributo novalidate a esta etiqueta -->
+          <form id="form-cita" class="formulario" action="#" method="post">
+            <p class="aviso" id="aviso-simulacion">Esto es una simulación: la cita no se envía a ningún taller real.</p>
+
+            <fieldset class="grupo">
+              <legend>Tus datos</legend>
+
+              <div class="campo">
+                <label for="nombre">Nombre completo *</label>
+                <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="60" autocomplete="name" aria-describedby="error-nombre">
+                <p class="campo__error" id="error-nombre" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="telefono">Teléfono celular *</label>
+                <input type="tel" id="telefono" name="telefono" required inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" placeholder="3001234567" autocomplete="tel" aria-describedby="ayuda-telefono error-telefono">
+                <p class="campo__ayuda" id="ayuda-telefono">10 números, empieza por 3. Usa un número ficticio.</p>
+                <p class="campo__error" id="error-telefono" aria-live="polite"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="grupo">
+              <legend>Tu moto</legend>
+
+              <div class="campo">
+                <label for="placa">Placa *</label>
+                <input type="text" id="placa" name="placa" required pattern="[A-Za-z]{3}[0-9]{2}[A-Za-z]" maxlength="6" placeholder="ABC12D" aria-describedby="ayuda-placa error-placa">
+                <p class="campo__ayuda" id="ayuda-placa">3 letras, 2 números y 1 letra.</p>
+                <p class="campo__error" id="error-placa" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="marca">Marca *</label>
+                <input type="text" id="marca" name="marca" required maxlength="30" aria-describedby="error-marca">
+                <p class="campo__error" id="error-marca" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="referencia">Referencia *</label>
+                <input type="text" id="referencia" name="referencia" required maxlength="30" aria-describedby="error-referencia">
+                <p class="campo__error" id="error-referencia" aria-live="polite"></p>
+              </div>
+
+              <div class="campo">
+                <label for="modelo">Modelo (año) *</label>
+                <input type="number" id="modelo" name="modelo" required min="1990" max="2027" inputmode="numeric" placeholder="2024" aria-describedby="error-modelo">
+                <p class="campo__error" id="error-modelo" aria-live="polite"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="grupo">
+              <legend>Servicio y fecha</legend>
+
+              <div class="campo">
+                <label for="servicio">Tipo de servicio *</label>
+                <select id="servicio" name="servicio" required aria-describedby="error-servicio">
+                  <option value="">Elige un servicio</option>
+                  <option value="preventivo">Mantenimiento preventivo por garantía</option>
+                  <option value="soporte">Soporte general (diagnóstico)</option>
+                </select>
+                <p class="campo__error" id="error-servicio" aria-live="polite"></p>
+              </div>
+
+              <p class="costo">Costo estimado: <output id="costo-estimado" for="servicio">elige un servicio para verlo</output></p>
+
+              <div class="campo">
+                <label for="fecha">Fecha de la cita *</label>
+                <input type="date" id="fecha" name="fecha" required aria-describedby="error-fecha">
+                <p class="campo__error" id="error-fecha" aria-live="polite"></p>
+              </div>
+
+              <div class="campo campo--ancho">
+                <label for="observaciones">Observaciones (opcional)</label>
+                <textarea id="observaciones" name="observaciones" rows="3" maxlength="200" aria-describedby="ayuda-observaciones"></textarea>
+                <p class="campo__ayuda" id="ayuda-observaciones">Máximo 200 caracteres. Cuéntanos si la moto presenta alguna falla.</p>
+              </div>
+            </fieldset>
+
+            <div class="formulario__pie">
+              <button type="submit" class="boton boton--principal">Agendar cita</button>
+              <p class="formulario__mensaje" id="mensaje-formulario" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <aside class="citas" aria-labelledby="titulo-citas">
+            <h3 id="titulo-citas">Citas agendadas</h3>
+            <ul class="citas__lista" id="lista-citas"></ul>
+            <p class="citas__vacio" id="citas-vacio">Todavía no hay citas. Llena el formulario y tu cita aparecerá aquí.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAREA 2: BUSCAR REPUESTOS -->
+    <section id="repuestos" class="seccion" aria-labelledby="titulo-repuestos">
+      <div class="contenedor">
+        <h2 id="titulo-repuestos">Repuestos disponibles</h2>
+        <p class="seccion__intro">Escribe el nombre del repuesto para ver si lo tenemos y cuánto cuesta.</p>
+
+        <div class="buscador">
+          <label for="buscador">Buscar repuesto</label>
+          <input type="search" id="buscador" name="buscador" placeholder="Por ejemplo: bujía, frenos, aceite" autocomplete="off">
+        </div>
+
+        <!-- Estas 6 tarjetas sirven de molde para el CSS.
+             Cuando el JavaScript pinte la lista, bórralas y deja la <ul> vacía. -->
+        <ul class="repuestos" id="lista-repuestos">
+          <li class="repuesto">
+            <h3>Filtro de aceite</h3>
+            <p class="repuesto__precio">$18.000</p>
+            <p class="estado estado--disponible">Disponible</p>
+          </li>
+          <li class="repuesto">
+            <h3>Bujía</h3>
+            <p class="repuesto__precio">$12.000</p>
+            <p class="estado estado--disponible">Disponible</p>
+          </li>
+          <li class="repuesto">
+            <h3>Pastas de freno delanteras</h3>
+            <p class="repuesto__precio">$35.000</p>
+            <p class="estado estado--pocas">Pocas unidades</p>
+          </li>
+          <li class="repuesto">
+            <h3>Kit de arrastre (cadena y piñones)</h3>
+            <p class="repuesto__precio">$120.000</p>
+            <p class="estado estado--agotado">Agotado</p>
+          </li>
+          <li class="repuesto">
+            <h3>Llanta trasera</h3>
+            <p class="repuesto__precio">$180.000</p>
+            <p class="estado estado--disponible">Disponible</p>
+          </li>
+          <li class="repuesto">
+            <h3>Aceite 20W-50 (litro)</h3>
+            <p class="repuesto__precio">$38.000</p>
+            <p class="estado estado--disponible">Disponible</p>
+          </li>
+        </ul>
+
+        <p class="sin-resultados" id="sin-resultados" hidden>No encontramos ese repuesto. Revisa la escritura o prueba con otra palabra, por ejemplo «filtro».</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie" id="contacto">
+    <div class="pie__contenido contenedor">
+      <section class="pie__bloque" aria-labelledby="pie-contacto">
+        <h2 id="pie-contacto">Contacto</h2>
+        <p>Carrera 10 n.º 20-30, Oriente Antioqueño</p>
+        <p>Teléfono: 300 000 0000</p>
+        <p>Correo: contacto@ejemplo.com</p>
+      </section>
+
+      <section class="pie__bloque" aria-labelledby="pie-horario">
+        <h2 id="pie-horario">Horario</h2>
+        <p>Lunes a viernes: 8:00 a. m. a 5:30 p. m.</p>
+        <p>Sábados: 8:00 a. m. a 1:00 p. m.</p>
+      </section>
+
+      <section class="pie__bloque" aria-labelledby="pie-redes">
+        <h2 id="pie-redes">Redes sociales</h2>
+        <ul class="redes">
+          <!--Instagram-->
+         <li><a href="#">Instagram</a></li>
+
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">X</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="pie__aviso contenedor">Proyecto de práctica con datos ficticios. Dirección, teléfono, correo y redes no son reales.</p>
+  </footer>
+</body>
+</html>
