@@ -105,40 +105,6 @@ function limpiarErrores() {
     parrafo.textContent = "";
   });
   document.getElementById("mensaje-formulario").textContent = "";
-    if (cita.telefono === "") {
-    mostrarError("telefono", "Escribe tu número de teléfono celular.");
-    hayErrores = true;
-    }
-
-    if (cita.placa === "") {
-    mostrarError("placa", "Escribe la placa de tu moto.");
-    hayErrores = true;
-    }
-
-    if (cita.marca === "") {
-    mostrarError("marca", "Escribe la marca de tu moto.");
-    hayErrores = true;
-    }
-
-    if (cita.referencia === "") {
-    mostrarError("referencia", "Escribe la referencia de tu moto.");
-    hayErrores = true;
-    }
-
-    if (cita.modelo === "") {
-    mostrarError("modelo", "Escribe el año de tu moto.");
-    hayErrores = true;
-    }
-
-    if (cita.servicio === "") {
-    mostrarError("servicio", "Elige un tipo de servicio.");
-    hayErrores = true;
-    }
-
-    if (cita.fecha === "") {
-    mostrarError("fecha", "Elige la fecha de tu cita.");
-    hayErrores = true;
-}
 }
 
 formCita.addEventListener("submit", function (evento) {
@@ -154,9 +120,59 @@ formCita.addEventListener("submit", function (evento) {
     servicio: document.getElementById("servicio").value,
     fecha: document.getElementById("fecha").value,
     observaciones: document.getElementById("observaciones").value.trim(),
-    };
+  };
 
-  citas.push(cita);
+  limpiarErrores();
+  let hayErrores = false;
+
+  if (cita.nombre === "") {
+    mostrarError("nombre", "Escribe tu nombre completo.");
+    hayErrores = true;
+  }
+
+  if (cita.telefono === "") {
+    mostrarError("telefono", "Escribe tu número de teléfono celular.");
+    hayErrores = true;
+  }
+
+  if (cita.placa === "") {
+    mostrarError("placa", "Escribe la placa de tu moto.");
+    hayErrores = true;
+  }
+
+  if (cita.marca === "") {
+    mostrarError("marca", "Escribe la marca de tu moto.");
+    hayErrores = true;
+  }
+
+  if (cita.referencia === "") {
+    mostrarError("referencia", "Escribe la referencia de tu moto.");
+    hayErrores = true;
+  }
+
+  if (cita.modelo === "") {
+    mostrarError("modelo", "Escribe el año de tu moto.");
+    hayErrores = true;
+  }
+
+  if (cita.servicio === "") {
+    mostrarError("servicio", "Elige un tipo de servicio.");
+    hayErrores = true;
+  }
+
+  if (cita.fecha === "") {
+    mostrarError("fecha", "Elige la fecha de tu cita.");
+    hayErrores = true;
+  }
+
+  if (hayErrores) {
+    document.getElementById("mensaje-formulario").textContent =
+      "Revisa los campos marcados en rojo y vuelve a intentarlo.";
+    return;
+  }
+
+  
+citas.push(cita);
 pintarCitas();
 formCita.reset();
 document.getElementById("mensaje-formulario").textContent =
