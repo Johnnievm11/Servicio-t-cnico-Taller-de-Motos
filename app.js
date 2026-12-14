@@ -13,6 +13,12 @@ console.log(repuestos);
 /*--Pintar los repuestos en la página--*/
 const listaRepuestos = document.getElementById("lista-repuestos");
 
+const textosEstado = {
+  disponible: "Disponible",
+  pocas: "Pocas unidades",
+  agotado: "Agotado",
+};
+
 function pintarRepuestos(lista) {
   listaRepuestos.textContent = "";
 
@@ -23,7 +29,16 @@ function pintarRepuestos(lista) {
     const titulo = document.createElement("h3");
     titulo.textContent = repuesto.nombre;
 
+    const precio = document.createElement("p");
+    precio.classList.add("repuesto__precio");
+    precio.textContent = "$" + repuesto.precio.toLocaleString("es-CO");
+
+    const estado = document.createElement("p");
+    estado.classList.add("estado", "estado--" + repuesto.estado);
+    estado.textContent = textosEstado[repuesto.estado];
     tarjeta.appendChild(titulo);
+    tarjeta.appendChild(precio);
+    tarjeta.appendChild(estado);
     listaRepuestos.appendChild(tarjeta);
   });
 }
