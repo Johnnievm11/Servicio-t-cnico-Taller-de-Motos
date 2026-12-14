@@ -59,8 +59,37 @@ buscador.addEventListener("input", function () {
   mensajeSinResultados.hidden = resultados.length > 0;
 });
 
+const citas = [];
+const listaCitas = document.getElementById("lista-citas");
+const citasVacio = document.getElementById("citas-vacio");
 const formCita = document.getElementById("form-cita");
+const textosServicio = {
+  preventivo: "Mantenimiento preventivo por garantía",
+  soporte: "Soporte general (diagnóstico)",
+};
 
+function pintarCitas() {
+  listaCitas.textContent = "";
+
+  citas.forEach(function (cita) {
+    const item = document.createElement("li");
+
+    const titulo = document.createElement("strong");
+    titulo.textContent = cita.nombre;
+
+    const detalle = document.createElement("p");
+    detalle.textContent = cita.marca + " " + cita.referencia + " " + cita.modelo + ", placa " + cita.placa;
+    const servicio = document.createElement("p");
+    servicio.textContent = textosServicio[cita.servicio] + ", fecha: " + cita.fecha;
+
+    item.appendChild(titulo);
+    item.appendChild(detalle);
+    item.appendChild(servicio);
+    listaCitas.appendChild(item);
+  });
+
+  citasVacio.hidden = citas.length > 0;
+}
 formCita.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
@@ -71,9 +100,14 @@ formCita.addEventListener("submit", function (evento) {
     marca: document.getElementById("marca").value.trim(),
     referencia: document.getElementById("referencia").value.trim(),
     modelo: document.getElementById("modelo").value.trim(),
+    servicio: document.getElementById("servicio").value,
     fecha: document.getElementById("fecha").value,
     observaciones: document.getElementById("observaciones").value.trim(),
     };
 
-  console.log(cita);
+  citas.push(cita);
+pintarCitas();
+formCita.reset();
+document.getElementById("mensaje-formulario").textContent =
+  "Cita agregada a la lista. Es una simulación: no se envió a ningún taller.";
 });
