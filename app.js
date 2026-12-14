@@ -44,3 +44,17 @@ function pintarRepuestos(lista) {
 }
 
 pintarRepuestos(repuestos);
+
+const buscador = document.getElementById("buscador");
+const mensajeSinResultados = document.getElementById("sin-resultados");
+
+buscador.addEventListener("input", function () {
+  const texto = buscador.value.trim().toLowerCase();
+
+  const resultados = repuestos.filter(function (repuesto) {
+    return repuesto.nombre.toLowerCase().includes(texto);
+  });
+
+  pintarRepuestos(resultados);
+  mensajeSinResultados.hidden = resultados.length > 0;
+});
