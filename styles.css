@@ -354,6 +354,12 @@ a:hover {
   color: var(--blanco);
 }
 
+.boton--chico {
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+}
+
 /* ----- Tarjetas de servicios ----- */
 .servicio {
   padding: 1.25rem;
