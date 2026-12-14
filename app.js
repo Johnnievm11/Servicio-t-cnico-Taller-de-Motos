@@ -58,3 +58,22 @@ buscador.addEventListener("input", function () {
   pintarRepuestos(resultados);
   mensajeSinResultados.hidden = resultados.length > 0;
 });
+
+const formCita = document.getElementById("form-cita");
+
+formCita.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const cita = {
+    nombre: document.getElementById("nombre").value.trim(),
+    telefono: document.getElementById("telefono").value.trim(),
+    placa: document.getElementById("placa").value.trim().toUpperCase(),
+    marca: document.getElementById("marca").value.trim(),
+    referencia: document.getElementById("referencia").value.trim(),
+    modelo: document.getElementById("modelo").value.trim(),
+    fecha: document.getElementById("fecha").value,
+    observaciones: document.getElementById("observaciones").value.trim(),
+    };
+
+  console.log(cita);
+});
