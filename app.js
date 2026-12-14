@@ -9,5 +9,23 @@ const repuestos = [
   { id: 6, nombre: "Aceite 20W50 (litro)", precio: 38000, estado: "disponible" },
 ];
 console.log(repuestos);
-repuestos[2].estado = "disponible";
-console.log(repuestos);
+
+/*--Pintar los repuestos en la página--*/
+const listaRepuestos = document.getElementById("lista-repuestos");
+
+function pintarRepuestos(lista) {
+  listaRepuestos.textContent = "";
+
+  lista.forEach(function (repuesto) {
+    const tarjeta = document.createElement("li");
+    tarjeta.classList.add("repuesto");
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = repuesto.nombre;
+
+    tarjeta.appendChild(titulo);
+    listaRepuestos.appendChild(tarjeta);
+  });
+}
+
+pintarRepuestos(repuestos);
